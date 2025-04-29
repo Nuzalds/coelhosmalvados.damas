@@ -41,7 +41,7 @@ p {
 
 /* Estilo para as peças de coelho branco bonzinho */
 .peça.coelho.white_bonzinho {
-    background-image: url('images/coelho_branco_bonzinho.png');
+    background-image: url('https://photos.app.goo.gl/aQp36J8kF3YhSNFs6');
     background-size: cover;
     width: 50px;
     height: 50px;
@@ -50,7 +50,7 @@ p {
 
 /* Estilo para as peças de coelho branco malvado (dama) */
 .peça.coelho.white_malvado {
-    background-image: url('images/coelho_branco_malvado.png');
+    background-image: url('https://photos.app.goo.gl/VDoK7p71hcbbsby76');
     background-size: cover;
     width: 50px;
     height: 50px;
@@ -59,7 +59,7 @@ p {
 
 /* Estilo para as peças de coelho preto bonzinho */
 .peça.coelho.black_bonzinho {
-    background-image: url('images/coelho_preto_bonzinho.png');
+    background-image: url('https://photos.app.goo.gl/p2gKuGUT8hH8SAfd9');
     background-size: cover;
     width: 50px;
     height: 50px;
@@ -68,7 +68,7 @@ p {
 
 /* Estilo para as peças de coelho preto malvado (dama) */
 .peça.coelho.black_malvado {
-    background-image: url('images/coelho_preto_malvado.png');
+    background-image: url('https://photos.app.goo.gl/DTvLhr12G2tejGAU7');
     background-size: cover;
     width: 50px;
     height: 50px;
