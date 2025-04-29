@@ -11,15 +11,15 @@ function criarTabuleiro() {
         // Alternar cores das casas (clara e escura)
         if (Math.floor(i / 8) % 2 === 0) {
             if (i % 2 === 0) {
-                casa.style.backgroundColor = "#D18B47"; // Casa escura
+                casa.style.backgroundColor = "#FF7F50"; // Casa escura
             } else {
-                casa.style.backgroundColor = "#F0D9B5"; // Casa clara
+                casa.style.backgroundColor = "#FFDA44"; // Casa clara
             }
         } else {
             if (i % 2 === 0) {
-                casa.style.backgroundColor = "#F0D9B5"; // Casa clara
+                casa.style.backgroundColor = "#FFDA44"; // Casa clara
             } else {
-                casa.style.backgroundColor = "#D18B47"; // Casa escura
+                casa.style.backgroundColor = "#FF7F50"; // Casa escura
             }
         }
 
