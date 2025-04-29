@@ -1,84 +1,64 @@
-/* Estilo geral do corpo e título */
 body {
     font-family: Arial, sans-serif;
     text-align: center;
-    background-color: #f4f4f4;
-    padding: 20px;
+    background-color: #F4F4F4;
+    color: #333;
 }
 
 h1 {
-    color: #4CAF50;
+    color: #FF6347; /* Cor vibrante para o título */
 }
 
-p {
-    font-size: 18px;
-}
-
-/* Estilo para o tabuleiro */
 .tabuleiro {
     display: grid;
-    grid-template-columns: repeat(8, 60px);
-    grid-template-rows: repeat(8, 60px);
-    gap: 2px;
-    justify-content: center;
-    margin-top: 20px;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    width: 400px;
+    height: 400px;
+    margin: 20px auto;
 }
 
-/* Estilo das células do tabuleiro */
 .tabuleiro div {
-    width: 60px;
-    height: 60px;
+    width: 100%;
+    height: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: #D18B47; /* Cor de fundo das casas escuras */
 }
 
-/* Estilo para casas claras */
 .tabuleiro div:nth-child(even) {
-    background-color: #F0D9B5; /* Cor de fundo das casas claras */
+    background-color: #FFDA44; /* Cor vibrante para as casas claras */
 }
 
-/* Estilo para as peças de coelho branco bonzinho */
-.peça.coelho.white_bonzinho {
+.tabuleiro div:nth-child(odd) {
+    background-color: #FF7F50; /* Cor vibrante para as casas escuras */
+}
+
+.peça {
+    width: 80%;
+    height: 80%;
+    border-radius: 50%;
+    background-size: cover;
+    cursor: pointer;
+}
+
+.white_bonzinho {
     background-image: url('images/coelho_branco_bonzinho.png');
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
 }
 
-/* Estilo para as peças de coelho branco malvado (dama) */
-.peça.coelho.white_malvado {
+.white_malvado {
     background-image: url('images/coelho_branco_malvado.png');
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
 }
 
-/* Estilo para as peças de coelho preto bonzinho */
-.peça.coelho.black_bonzinho {
+.black_bonzinho {
     background-image: url('images/coelho_preto_bonzinho.png');
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
 }
 
-/* Estilo para as peças de coelho preto malvado (dama) */
-.peça.coelho.black_malvado {
+.black_malvado {
     background-image: url('images/coelho_preto_malvado.png');
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
 }
+
+.peça.selecionada {
+    border: 3px solid #FFD700;
+}
+
