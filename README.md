@@ -16,7 +16,9 @@
 ## Como Jogar:
 1. Clone ou faça o download deste repositório.
 2. Abra o arquivo `index.html` no seu navegador.
-3. Jogue com um amigo ou sozinho e divirta-se!
+3. Baixe as imagens 
+4. Jogue com um amigo ou sozinho e divirta-se!
+   
 
 ## Contribuições:
 Se você quiser melhorar ou adicionar algo ao jogo, sinta-se à vontade para enviar pull requests. Vamos juntos tornar o "Coelhos Malvados" ainda mais divertido!
