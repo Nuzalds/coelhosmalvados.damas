@@ -25,18 +25,19 @@ function criarTabuleiro() {
 
         // Adicionar as peças no tabuleiro
         if (i < 24 && (Math.floor(i / 8) + i % 2) % 2 !== 0) {
-            criarPeça(i, "coelho", "player1");
+            criarPeça(i, "coelho", "player1", "white_bonzinho");
         } else if (i > 39 && (Math.floor(i / 8) + i % 2) % 2 !== 0) {
-            criarPeça(i, "coelho", "player2");
+            criarPeça(i, "coelho", "player2", "black_bonzinho");
         }
     }
 }
 
 // Função para criar peças
-function criarPeça(pos, tipo, jogador) {
+function criarPeça(pos, tipo, jogador, cor) {
     const peça = document.createElement("div");
     peça.classList.add("peça", tipo);
     peça.classList.add(jogador);
+    peça.classList.add(cor);
     tabuleiroArray[pos].appendChild(peça);
 
     // Função para selecionar e mover a peça
@@ -69,19 +70,18 @@ function validarMovimento(posOrigem, posDestino) {
 }
 
 // Função para verificar se a peça chegou ao fim e virar dama
-function verificarDama(peça, pos) {
-    if (pos < 8 && peça.classList.contains("player1")) {
+function verificarDama(peça, pos, cor) {
+    if (pos < 8 && cor === "white_bonzinho") {
         peça.classList.add("dama");
-        const coroa = document.createElement("div");
-        coroa.classList.add("coroa");
-        peça.appendChild(coroa);
-    } else if (pos > 55 && peça.classList.contains("player2")) {
+        peça.classList.remove("white_bonzinho");
+        peça.classList.add("white_malvado");
+    } else if (pos > 55 && cor === "black_bonzinho") {
         peça.classList.add("dama");
-        const coroa = document.createElement("div");
-        coroa.classList.add("coroa");
-        peça.appendChild(coroa);
+        peça.classList.remove("black_bonzinho");
+        peça.classList.add("black_malvado");
     }
 }
 
 // Chamada inicial para criar o tabuleiro
 criarTabuleiro();
+
