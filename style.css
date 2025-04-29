@@ -39,31 +39,40 @@ p {
     background-color: #F0D9B5; /* Cor de fundo das casas claras */
 }
 
-/* Estilo para as peças de coelho */
-.peça.coelho {
-    background-image: url('images/coelho.png');
+/* Estilo para as peças de coelho branco bonzinho */
+.peça.coelho.white_bonzinho {
+    background-image: url('images/coelho_branco_bonzinho.png');
     background-size: cover;
     width: 50px;
     height: 50px;
     border-radius: 50%;
 }
 
-/* Estilo para as peças que viraram dama */
-.peça.coelho.dama {
-    background-image: url('images/coelho_dama.png');
+/* Estilo para as peças de coelho branco malvado (dama) */
+.peça.coelho.white_malvado {
+    background-image: url('images/coelho_branco_malvado.png');
     background-size: cover;
     width: 50px;
     height: 50px;
     border-radius: 50%;
 }
 
-/* Estilo para a coroa (se for um ícone ou uma imagem separada) */
-.peça.dama .coroa {
-    background-image: url('images/coroa.png');
-    width: 20px;
-    height: 20px;
-    position: absolute;
-    top: -5px;
-    left: 15px;
+/* Estilo para as peças de coelho preto bonzinho */
+.peça.coelho.black_bonzinho {
+    background-image: url('images/coelho_preto_bonzinho.png');
+    background-size: cover;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
 }
+
+/* Estilo para as peças de coelho preto malvado (dama) */
+.peça.coelho.black_malvado {
+    background-image: url('images/coelho_preto_malvado.png');
+    background-size: cover;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
 
