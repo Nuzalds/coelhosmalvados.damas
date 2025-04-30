@@ -1,20 +1,23 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jogo de Damas - Coelhos Malvados</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <title>Jogo de Damas - Coelhos</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Jogo de Damas - Coelhos Malvados</h1>
-    <p>Use suas habilidades para jogar damas com coelhos bonzinhos e malvados!</p>
+  <h1>Jogo de Damas dos Coelhos</h1>
+  <div id="tabuleiro"></div>
+  <button id="reiniciar">Reiniciar Jogo</button>
+  <p id="mensagem-final" style="display: none;"></p>
 
-    <div id="tabuleiro" class="tabuleiro"></div>
+  <audio id="som-captura" src="sounds/capture.mp3" preload="auto"></audio>
+  <audio id="som-click" src="sounds/click.mp3" preload="auto"></audio>
+  <audio id="som-vitoria" src="sounds/victory.mp3" preload="auto"></audio>
+  <audio id="som-empate" src="sounds/draw.mp3" preload="auto"></audio>
 
-    <script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
-
 
 
