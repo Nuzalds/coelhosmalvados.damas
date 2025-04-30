@@ -1,64 +1,116 @@
+/* Corpo da página */
 body {
     font-family: Arial, sans-serif;
+    background-color: #f2f2f2;
     text-align: center;
-    background-color: #F4F4F4;
+    margin: 0;
+    padding: 0;
+  }
+  
+  /* Título do jogo */
+  h1 {
+    margin-top: 20px;
     color: #333;
-}
-
-h1 {
-    color: #FF6347; /* Cor vibrante para o título */
-}
-
-.tabuleiro {
+  }
+  
+  /* Tabuleiro do jogo */
+  #tabuleiro {
     display: grid;
-    grid-template-columns: repeat(8, 1fr);
-    grid-template-rows: repeat(8, 1fr);
-    width: 400px;
-    height: 400px;
+    grid-template-columns: repeat(8, minmax(40px, 1fr));
+    gap: 0;
+    width: 90vmin;
+    height: 90vmin;
     margin: 20px auto;
-}
-
-.tabuleiro div {
+    border: 2px solid #333;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    background: linear-gradient(145deg, #f2f2f2, #ddd);
+  }
+  
+  /* Casas claras e escuras */
+  .casa {
     width: 100%;
     height: 100%;
     display: flex;
-    justify-content: center;
     align-items: center;
-}
-
-.tabuleiro div:nth-child(even) {
-    background-color: #FFDA44; /* Cor vibrante para as casas claras */
-}
-
-.tabuleiro div:nth-child(odd) {
-    background-color: #FF7F50; /* Cor vibrante para as casas escuras */
-}
-
-.peça {
+    justify-content: center;
+    position: relative;
+    transition: transform 0.3s ease;
+  }
+  
+  .clara {
+    background-color: #f5f5dc;
+  }
+  
+  .escura {
+    background-color: #8b4513;
+  }
+  
+  .casa:hover {
+    transform: scale(1.1);
+  }
+  
+  /* Peças do jogo */
+  .peca {
     width: 80%;
     height: 80%;
     border-radius: 50%;
     background-size: cover;
+    background-position: center;
     cursor: pointer;
-}
-
-.white_bonzinho {
+    transition: transform 0.3s ease;
+  }
+  
+  .coelho-branco {
     background-image: url('images/coelho_branco_bonzinho.png');
-}
-
-.white_malvado {
-    background-image: url('images/coelho_branco_malvado.png');
-}
-
-.black_bonzinho {
+  }
+  
+  .coelho-preto {
     background-image: url('images/coelho_preto_bonzinho.png');
-}
-
-.black_malvado {
+  }
+  
+  .dama-branco {
+    background-image: url('images/coelho_branco_malvado.png');
+  }
+  
+  .dama-preto {
     background-image: url('images/coelho_preto_malvado.png');
-}
-
-.peça.selecionada {
-    border: 3px solid #FFD700;
-}
+  }
+  
+  /* Botões */
+  #reiniciar {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    margin-top: 20px;
+    cursor: pointer;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s;
+  }
+  
+  #reiniciar:hover {
+    background-color: #45a049;
+  }
+  
+  /* Mensagem de vitória ou empate */
+  #mensagem-final {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3rem;
+    background: rgba(255, 255, 255, 0.9);
+    color: #111;
+    padding: 30px 60px;
+    border: 3px solid #111;
+    z-index: 9999;
+    display: none;
+  }
+  
+  .oculto {
+    display: none;
+  }
 
