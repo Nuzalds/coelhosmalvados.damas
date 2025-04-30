@@ -1,87 +1,223 @@
 const tabuleiro = document.getElementById("tabuleiro");
-const tabuleiroArray = [];
+const mensagemFinal = document.getElementById("mensagem-final");
+const reiniciarBtn = document.getElementById("reiniciar");
 
-// Função para criar o tabuleiro
+const sons = {
+  click: new Audio("sounds/click.mp3"),
+  capture: new Audio("sounds/capture.mp3"),
+  victory: new Audio("sounds/victory.mp3"),
+  draw: new Audio("sounds/draw.mp3")
+};
+
+let jogadorAtual = "branco";
+let pecaSelecionada = null;
+let movimentosPossiveis = [];
+
 function criarTabuleiro() {
-    for (let i = 0; i < 64; i++) {
-        const casa = document.createElement("div");
-        tabuleiro.appendChild(casa);
-        tabuleiroArray.push(casa);
+  tabuleiro.innerHTML = "";
 
-        // Alternar cores das casas (clara e escura)
-        if (Math.floor(i / 8) % 2 === 0) {
-            if (i % 2 === 0) {
-                casa.style.backgroundColor = "#FF7F50"; // Casa escura
-            } else {
-                casa.style.backgroundColor = "#FFDA44"; // Casa clara
-            }
-        } else {
-            if (i % 2 === 0) {
-                casa.style.backgroundColor = "#FFDA44"; // Casa clara
-            } else {
-                casa.style.backgroundColor = "#FF7F50"; // Casa escura
-            }
-        }
+  for (let linha = 0; linha < 8; linha++) {
+    for (let coluna = 0; coluna < 8; coluna++) {
+      const casa = document.createElement("div");
+      casa.classList.add("casa");
+      casa.classList.add((linha + coluna) % 2 === 0 ? "clara" : "escura");
+      casa.dataset.linha = linha;
+      casa.dataset.coluna = coluna;
 
-        // Adicionar as peças no tabuleiro
-        if (i < 24 && (Math.floor(i / 8) + i % 2) % 2 !== 0) {
-            criarPeça(i, "coelho", "player1", "white_bonzinho");
-        } else if (i > 39 && (Math.floor(i / 8) + i % 2) % 2 !== 0) {
-            criarPeça(i, "coelho", "player2", "black_bonzinho");
-        }
+      if (linha < 3 && (linha + coluna) % 2 === 1) {
+        adicionarPeca(casa, "preto");
+      } else if (linha > 4 && (linha + coluna) % 2 === 1) {
+        adicionarPeca(casa, "branco");
+      }
+
+      casa.addEventListener("click", () => clicarCasa(casa));
+      tabuleiro.appendChild(casa);
     }
+  }
 }
 
-// Função para criar peças
-function criarPeça(pos, tipo, jogador, cor) {
-    const peça = document.createElement("div");
-    peça.classList.add("peça", tipo);
-    peça.classList.add(jogador);
-    peça.classList.add(cor);
-    tabuleiroArray[pos].appendChild(peça);
+function adicionarPeca(casa, cor, dama = false) {
+  const peca = document.createElement("div");
+  peca.classList.add("peca");
 
-    // Função para selecionar e mover a peça
-    peça.addEventListener("click", () => moverPeça(peça, pos));
+  if (dama) {
+    peca.classList.add(`dama-${cor}`);
+  } else {
+    peca.classList.add(`coelho-${cor}`);
+  }
+
+  casa.appendChild(peca);
 }
 
-// Função para movimentar as peças
-let peçaSelecionada = null;
-let posiçãoSelecionada = null;
+function clicarCasa(casa) {
+  const peca = casa.querySelector(".peca");
 
-function moverPeça(peça, pos) {
-    if (peçaSelecionada) {
-        if (validarMovimento(posiçãoSelecionada, pos)) {
-            tabuleiroArray[pos].appendChild(peça);
-            peçaSelecionada.classList.remove("selecionada");
-            peçaSelecionada = null;
-            posiçãoSelecionada = null;
-        }
+  if (pecaSelecionada && movimentosPossiveis.some(m => m.destino === casa)) {
+    moverPeca(pecaSelecionada, casa);
+    sons.click.play();
+    return;
+  }
+
+  if (peca && peca.classList.contains(`coelho-${jogadorAtual}`) || peca.classList.contains(`dama-${jogadorAtual}`)) {
+    pecaSelecionada = peca;
+    movimentosPossiveis = obterMovimentosPossiveis(peca);
+    mostrarMovimentosPossiveis();
+    sons.click.play();
+  }
+}
+
+function mostrarMovimentosPossiveis() {
+  limparDestaques();
+
+  movimentosPossiveis.forEach(m => {
+    m.destino.classList.add("destacada");
+    m.destino.style.boxShadow = "0 0 15px 5px yellow";
+  });
+}
+
+function limparDestaques() {
+  document.querySelectorAll(".casa").forEach(casa => {
+    casa.classList.remove("destacada");
+    casa.style.boxShadow = "";
+  });
+}
+
+function obterMovimentosPossiveis(peca) {
+  const casaAtual = peca.parentElement;
+  const linha = parseInt(casaAtual.dataset.linha);
+  const coluna = parseInt(casaAtual.dataset.coluna);
+  const cor = peca.classList.contains("coelho-branco") || peca.classList.contains("dama-branco") ? "branco" : "preto";
+  const dama = peca.classList.contains(`dama-${cor}`);
+  const direcoes = dama
+    ? [[1, 1], [1, -1], [-1, 1], [-1, -1]]
+    : cor === "branco"
+    ? [[-1, -1], [-1, 1]]
+    : [[1, -1], [1, 1]];
+
+  let movimentos = [];
+
+  for (let [dl, dc] of direcoes) {
+    let i = linha + dl;
+    let j = coluna + dc;
+
+    if (!dama) {
+      const casaDestino = getCasa(i, j);
+      if (casaDestino && !casaDestino.querySelector(".peca")) {
+        movimentos.push({ destino: casaDestino });
+      }
+
+      const casaIntermediaria = getCasa(i, j);
+      const casaPular = getCasa(i + dl, j + dc);
+
+      if (
+        casaIntermediaria &&
+        casaIntermediaria.querySelector(".peca") &&
+        casaIntermediaria.querySelector(".peca").classList.contains(`coelho-${cor === "branco" ? "preto" : "branco"}`) &&
+        casaPular &&
+        !casaPular.querySelector(".peca")
+      ) {
+        movimentos.push({ destino: casaPular, capturada: casaIntermediaria });
+      }
     } else {
-        peça.classList.add("selecionada");
-        peçaSelecionada = peça;
-        posiçãoSelecionada = pos;
+      while (i >= 0 && i < 8 && j >= 0 && j < 8) {
+        const casaVerificada = getCasa(i, j);
+
+        if (casaVerificada.querySelector(".peca")) {
+          const pecaAlvo = casaVerificada.querySelector(".peca");
+          const corInimiga = pecaAlvo.classList.contains(`coelho-${cor === "branco" ? "preto" : "branco"}`) ||
+                             pecaAlvo.classList.contains(`dama-${cor === "branco" ? "preto" : "branco"}`);
+
+          const casaApos = getCasa(i + dl, j + dc);
+
+          if (corInimiga && casaApos && !casaApos.querySelector(".peca")) {
+            movimentos.push({ destino: casaApos, capturada: casaVerificada });
+          }
+
+          break;
+        } else {
+          movimentos.push({ destino: casaVerificada });
+        }
+
+        i += dl;
+        j += dc;
+      }
     }
+  }
+
+  return movimentos;
 }
 
-// Função para validar movimento
-function validarMovimento(posOrigem, posDestino) {
-    const dif = Math.abs(posDestino - posOrigem);
-    return dif === 7 || dif === 9; // Movimento válido em damas
-}
+function moverPeca(peca, destino) {
+  const movimento = movimentosPossiveis.find(m => m.destino === destino);
 
-// Função para verificar se a peça chegou ao fim e virar dama
-function verificarDama(peça, pos, cor) {
-    if (pos < 8 && cor === "white_bonzinho") {
-        peça.classList.add("dama");
-        peça.classList.remove("white_bonzinho");
-        peça.classList.add("white_malvado");
-    } else if (pos > 55 && cor === "black_bonzinho") {
-        peça.classList.add("dama");
-        peça.classList.remove("black_bonzinho");
-        peça.classList.add("black_malvado");
+  if (movimento.capturada) {
+    movimento.capturada.innerHTML = "";
+    sons.capture.play();
+  }
+
+  destino.appendChild(peca);
+  verificarDama(peca, destino);
+
+  limparDestaques();
+  pecaSelecionada = null;
+  movimentosPossiveis = [];
+
+  setTimeout(() => {
+    if (!verificarFimDeJogo()) {
+      jogadorAtual = jogadorAtual === "branco" ? "preto" : "branco";
     }
+  }, 300);
 }
 
-// Chamada inicial para criar o tabuleiro
+function verificarDama(peca, casa) {
+  const cor = peca.classList.contains("coelho-branco") ? "branco" : "preto";
+  const linha = parseInt(casa.dataset.linha);
+
+  if ((cor === "branco" && linha === 0) || (cor === "preto" && linha === 7)) {
+    peca.classList.remove(`coelho-${cor}`);
+    peca.classList.add(`dama-${cor}`);
+  }
+}
+
+function getCasa(linha, coluna) {
+  return document.querySelector(`.casa[data-linha='${linha}'][data-coluna='${coluna}']`);
+}
+
+function verificarFimDeJogo() {
+  const brancas = document.querySelectorAll(".coelho-branco, .dama-branco").length;
+  const pretas = document.querySelectorAll(".coelho-preto, .dama-preto").length;
+
+  if (brancas === 0 || pretas === 0) {
+    exibirMensagemFinal(brancas === 0 ? "Preto venceu!" : "Branco venceu!");
+    return true;
+  }
+
+  if (brancas === 1 && pretas === 1) {
+    exibirMensagemFinal("Empate!");
+    return true;
+  }
+
+  return false;
+}
+
+function exibirMensagemFinal(msg) {
+  mensagemFinal.textContent = msg;
+  mensagemFinal.style.display = "block";
+
+  if (msg.includes("venceu")) {
+    sons.victory.play();
+  } else {
+    sons.draw.play();
+  }
+}
+
+reiniciarBtn.addEventListener("click", () => {
+  criarTabuleiro();
+  jogadorAtual = "branco";
+  pecaSelecionada = null;
+  movimentosPossiveis = [];
+  mensagemFinal.style.display = "none";
+});
+
 criarTabuleiro();
 
