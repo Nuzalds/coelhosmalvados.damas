@@ -1,6 +1,7 @@
 const tabuleiro = document.getElementById("tabuleiro");
 const mensagemFinal = document.getElementById("mensagem-final");
 const reiniciarBtn = document.getElementById("reiniciar");
+const indicadorVez = document.getElementById("vez");
 
 const sons = {
   click: new Audio("sounds/click.mp3"),
@@ -12,6 +13,13 @@ const sons = {
 let jogadorAtual = "branco";
 let pecaSelecionada = null;
 let movimentosPossiveis = [];
+let jogoEncerrado = false;
+let pecaEmCaptura = null;
+
+// Atualiza o indicador de turno na tela ("Vez de: Branco/Preto").
+function atualizarIndicadorTurno() {
+  indicadorVez.textContent = `Vez de: ${jogadorAtual === "branco" ? "Branco" : "Preto"}`;
+}
 
 function criarTabuleiro() {
   tabuleiro.innerHTML = "";
@@ -50,6 +58,8 @@ function adicionarPeca(casa, cor, dama = false) {
 }
 
 function clicarCasa(casa) {
+  if (jogoEncerrado) return;
+
   const peca = casa.querySelector(".peca");
 
   if (pecaSelecionada && movimentosPossiveis.some(m => m.destino === casa)) {
@@ -58,9 +68,22 @@ function clicarCasa(casa) {
     return;
   }
 
-  if (peca && peca.classList.contains(`coelho-${jogadorAtual}`) || peca.classList.contains(`dama-${jogadorAtual}`)) {
+  if (peca && (peca.classList.contains(`coelho-${jogadorAtual}`) || peca.classList.contains(`dama-${jogadorAtual}`))) {
+    // Durante uma captura em sequência, só a peça que está capturando pode continuar.
+    if (pecaEmCaptura && peca !== pecaEmCaptura) return;
+
+    let movimentos = obterMovimentosPossiveis(peca);
+
+    // Captura obrigatória: havendo captura disponível para o jogador da vez,
+    // só valem as jogadas de captura.
+    if (capturasDisponiveis(jogadorAtual).length > 0) {
+      movimentos = movimentos.filter(m => m.capturada);
+    }
+
+    if (movimentos.length === 0) return;
+
     pecaSelecionada = peca;
-    movimentosPossiveis = obterMovimentosPossiveis(peca);
+    movimentosPossiveis = movimentos;
     mostrarMovimentosPossiveis();
     sons.click.play();
   }
@@ -108,11 +131,15 @@ function obterMovimentosPossiveis(peca) {
 
       const casaIntermediaria = getCasa(i, j);
       const casaPular = getCasa(i + dl, j + dc);
+      const pecaIntermediaria = casaIntermediaria && casaIntermediaria.querySelector(".peca");
+      const corAdversaria = cor === "branco" ? "preto" : "branco";
+      // Um coelho comum pode capturar tanto um coelho quanto uma dama inimiga.
+      const pecaInimiga = pecaIntermediaria &&
+        (pecaIntermediaria.classList.contains(`coelho-${corAdversaria}`) ||
+         pecaIntermediaria.classList.contains(`dama-${corAdversaria}`));
 
       if (
-        casaIntermediaria &&
-        casaIntermediaria.querySelector(".peca") &&
-        casaIntermediaria.querySelector(".peca").classList.contains(`coelho-${cor === "branco" ? "preto" : "branco"}`) &&
+        pecaInimiga &&
         casaPular &&
         !casaPular.querySelector(".peca")
       ) {
@@ -149,38 +176,90 @@ function obterMovimentosPossiveis(peca) {
 
 function moverPeca(peca, destino) {
   const movimento = movimentosPossiveis.find(m => m.destino === destino);
+  const capturou = Boolean(movimento.capturada);
 
-  if (movimento.capturada) {
+  if (capturou) {
     movimento.capturada.innerHTML = "";
     sons.capture.play();
   }
 
   destino.appendChild(peca);
-  verificarDama(peca, destino);
+  const virouDama = verificarDama(peca, destino);
 
   limparDestaques();
   pecaSelecionada = null;
   movimentosPossiveis = [];
 
+  // Captura em sequência: se a mesma peça ainda pode capturar, o turno
+  // continua com ela. (Se virou dama na jogada, o turno passa.)
+  if (capturou && !virouDama) {
+    const novasCapturas = obterMovimentosPossiveis(peca).filter(m => m.capturada);
+    if (novasCapturas.length > 0) {
+      if (verificarFimDeJogo()) return;
+      pecaEmCaptura = peca;
+      pecaSelecionada = peca;
+      movimentosPossiveis = novasCapturas;
+      mostrarMovimentosPossiveis();
+      return;
+    }
+  }
+
   setTimeout(() => {
+    // Limpa qualquer seleção feita durante a pausa, para não sobrar
+    // uma peça do jogador anterior selecionada no turno seguinte.
+    pecaSelecionada = null;
+    movimentosPossiveis = [];
+    pecaEmCaptura = null;
+    limparDestaques();
     if (!verificarFimDeJogo()) {
       jogadorAtual = jogadorAtual === "branco" ? "preto" : "branco";
+      atualizarIndicadorTurno();
     }
   }, 300);
 }
 
 function verificarDama(peca, casa) {
   const cor = peca.classList.contains("coelho-branco") ? "branco" : "preto";
+  if (!peca.classList.contains(`coelho-${cor}`)) return false;
   const linha = parseInt(casa.dataset.linha);
 
   if ((cor === "branco" && linha === 0) || (cor === "preto" && linha === 7)) {
     peca.classList.remove(`coelho-${cor}`);
     peca.classList.add(`dama-${cor}`);
+    return true;
   }
+  return false;
 }
 
 function getCasa(linha, coluna) {
   return document.querySelector(`.casa[data-linha='${linha}'][data-coluna='${coluna}']`);
+}
+
+function pecasDaCor(cor) {
+  return document.querySelectorAll(`.coelho-${cor}, .dama-${cor}`);
+}
+
+// Verdadeiro se alguma peça da cor tem pelo menos um movimento possível.
+function jogadorTemMovimento(cor) {
+  for (const peca of pecasDaCor(cor)) {
+    if (obterMovimentosPossiveis(peca).length > 0) {
+      return true;
+    }
+  }
+  return false;
+}
+
+// Todas as capturas disponíveis para a cor (usado pela captura obrigatória).
+function capturasDisponiveis(cor) {
+  const capturas = [];
+  for (const peca of pecasDaCor(cor)) {
+    for (const movimento of obterMovimentosPossiveis(peca)) {
+      if (movimento.capturada) {
+        capturas.push(movimento);
+      }
+    }
+  }
+  return capturas;
 }
 
 function verificarFimDeJogo() {
@@ -192,8 +271,17 @@ function verificarFimDeJogo() {
     return true;
   }
 
-  if (brancas === 1 && pretas === 1) {
-    exibirMensagemFinal("Empate!");
+  // Vitória por bloqueio: quem é o próximo a jogar e não tem nenhum
+  // movimento possível, perde. Se nenhum dos dois consegue mover,
+  // é empate (bloqueio mútuo).
+  const proximoJogador = jogadorAtual === "branco" ? "preto" : "branco";
+
+  if (!jogadorTemMovimento(proximoJogador)) {
+    if (!jogadorTemMovimento(jogadorAtual)) {
+      exibirMensagemFinal("Empate!");
+    } else {
+      exibirMensagemFinal(jogadorAtual === "branco" ? "Branco venceu!" : "Preto venceu!");
+    }
     return true;
   }
 
@@ -201,6 +289,7 @@ function verificarFimDeJogo() {
 }
 
 function exibirMensagemFinal(msg) {
+  jogoEncerrado = true;
   mensagemFinal.textContent = msg;
   mensagemFinal.style.display = "block";
 
@@ -216,8 +305,12 @@ reiniciarBtn.addEventListener("click", () => {
   jogadorAtual = "branco";
   pecaSelecionada = null;
   movimentosPossiveis = [];
+  jogoEncerrado = false;
+  pecaEmCaptura = null;
   mensagemFinal.style.display = "none";
+  atualizarIndicadorTurno();
 });
 
 criarTabuleiro();
+atualizarIndicadorTurno();
 

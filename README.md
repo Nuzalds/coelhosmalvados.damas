@@ -6,6 +6,8 @@
 - O tabuleiro segue as regras tradicionais de damas (8x8).
 - As peças (coelhos) começam nas três primeiras linhas do jogador 1 e nas três últimas do jogador 2.
 - O coelho se transforma em dama ao chegar na última linha, adquirindo maior mobilidade e uma coroa.
+- A captura é obrigatória: se houver alguma captura disponível, o jogador deve capturar.
+- Depois de capturar, se a mesma peça puder capturar novamente, o turno continua com ela (captura em sequência).
 - O jogo termina quando um jogador captura todas as peças adversárias ou bloqueia seus movimentos.
 
 ## Tecnologias:
@@ -16,7 +18,7 @@
 ## Como Jogar:
 1. Clone ou faça o download deste repositório.
 2. Abra o arquivo `index.html` no seu navegador.
-3. Baixe as imagens 
+3. As imagens dos coelhos já estão incluídas no repositório, na pasta `images/` (e os sons, na pasta `sounds/`), então não é preciso baixar nada extra.
 4. Jogue com um amigo ou sozinho e divirta-se!
    
 

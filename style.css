@@ -12,6 +12,14 @@ body {
     margin-top: 20px;
     color: #333;
   }
+
+  /* Indicador de turno */
+  #vez {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #333;
+    margin: 10px 0 0;
+  }
   
   /* Tabuleiro do jogo */
   #tabuleiro {
