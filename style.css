@@ -102,6 +102,87 @@ body {
   #reiniciar:hover {
     background-color: #45a049;
   }
+
+  #trocar-modo {
+    background-color: #777;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    margin-top: 20px;
+    margin-left: 10px;
+    cursor: pointer;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s;
+    display: none;
+  }
+
+  #trocar-modo:hover {
+    background-color: #666;
+  }
+
+  /* Painel de escolha do modo de jogo */
+  #escolha-modo {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+  }
+
+  .painel-modo {
+    background: #fff;
+    border-radius: 12px;
+    padding: 30px 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    max-width: 90vw;
+  }
+
+  .painel-modo h2 {
+    margin: 0 0 10px;
+    color: #333;
+  }
+
+  .painel-modo p {
+    color: #555;
+    margin: 0 0 20px;
+  }
+
+  .painel-modo button {
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    font-size: 18px;
+    margin: 5px;
+    cursor: pointer;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease, background-color 0.3s;
+  }
+
+  .painel-modo button:hover {
+    transform: scale(1.05);
+  }
+
+  #modo-2jogadores {
+    background-color: #4CAF50;
+  }
+
+  #modo-2jogadores:hover {
+    background-color: #45a049;
+  }
+
+  #modo-maquina {
+    background-color: #7b5ea7;
+  }
+
+  #modo-maquina:hover {
+    background-color: #6a4f94;
+  }
   
   /* Mensagem de vitória ou empate */
   #mensagem-final {

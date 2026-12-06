@@ -19,7 +19,8 @@
 1. Clone ou faça o download deste repositório.
 2. Abra o arquivo `index.html` no seu navegador.
 3. As imagens dos coelhos já estão incluídas no repositório, na pasta `images/` (e os sons, na pasta `sounds/`), então não é preciso baixar nada extra.
-4. Jogue com um amigo ou sozinho e divirta-se!
+4. Escolha o modo: **👥 2 Jogadores** ou **🤖 Contra a máquina**. No modo contra a máquina, você joga com as peças brancas e a máquina joga com as pretas.
+5. Jogue com um amigo ou sozinho e divirta-se!
    
 
 ## Contribuições:
