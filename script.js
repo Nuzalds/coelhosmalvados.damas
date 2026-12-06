@@ -26,8 +26,13 @@ let maquinaPensando = false;
 const COR_MAQUINA = "preto";
 
 // Atualiza o indicador de turno na tela ("Vez de: Branco/Preto" ou
-// "Vez da máquina..." quando é a vez da máquina).
+// "Vez da máquina..." quando é a vez da máquina). Com a partida
+// encerrada, fica neutro ("Fim de jogo") e não volta a mostrar uma vez.
 function atualizarIndicadorTurno() {
+  if (jogoEncerrado) {
+    indicadorVez.textContent = "Fim de jogo";
+    return;
+  }
   if (modoJogo === "maquina" && jogadorAtual === COR_MAQUINA) {
     indicadorVez.textContent = "Vez da máquina...";
   } else {
@@ -310,6 +315,7 @@ function exibirMensagemFinal(msg) {
   jogoEncerrado = true;
   mensagemFinal.textContent = msg;
   mensagemFinal.style.display = "block";
+  atualizarIndicadorTurno();
 
   if (msg.includes("venceu")) {
     sons.victory.play();
@@ -344,6 +350,9 @@ function escolherModo(modo) {
 document.getElementById("modo-2jogadores").addEventListener("click", () => escolherModo("2jogadores"));
 document.getElementById("modo-maquina").addEventListener("click", () => escolherModo("maquina"));
 trocarModoBtn.addEventListener("click", () => {
+  // Esconde o aviso de fim de jogo para não ficar por cima do painel
+  // de escolha de modo (o aviso tem z-index maior que o painel).
+  mensagemFinal.style.display = "none";
   escolhaModoEl.style.display = "flex";
 });
 
